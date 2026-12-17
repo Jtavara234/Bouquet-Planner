@@ -1,0 +1,80 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bouquet Planner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Bouquet Planner</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="planner.html">Bouquet Planner</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="planner">
+            <h2>Find Your Bouquet</h2>
+            <p>Search for flower arrangements based on your preferences.</p>
+
+            <div class="filters">
+
+                <label for="search">Search:</label>
+                <input type="text" id="search" placeholder="Search arrangements">
+
+                <label for="color">Color:</label>
+                <select id="color">
+                    <option value="">All Colors</option>
+                    <option value="red">Red</option>
+                    <option value="pink">Pink</option>
+                    <option value="white">White</option>
+                    <option value="yellow">Yellow</option>
+                    <option value="purple">Purple</option>
+                </select>
+
+                <label for="occasion">Occasion:</label>
+                <select id="occasion">
+                    <option value="">All Occasions</option>
+                    <option value="birthday">Birthday</option>
+                    <option value="anniversary">Anniversary</option>
+                    <option value="wedding">Wedding</option>
+                    <option value="sympathy">Sympathy</option>
+                </select>
+
+                <label for="size">Size:</label>
+                <select id="size">
+                    <option value="">All Sizes</option>
+                    <option value="small">Small</option>
+                    <option value="medium">Medium</option>
+                    <option value="large">Large</option>
+                </select>
+
+                <button type="button" onclick="filterFlowers()">Search</button>
+
+            </div>
+
+            <h2>Flower Arrangements</h2>
+            <div id="arrangements" class="flower-grid"></div>
+        </section>
+
+        <section class="favorites">
+            <h2>My Favorites</h2>
+            <p>View your saved flower arrangements.</p>
+            <div id="favorites" class="flower-grid"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Bouquet Planner &copy; 2026</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
