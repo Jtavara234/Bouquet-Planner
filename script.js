@@ -10,7 +10,8 @@ async function loadFlowers() {
             throw new Error("Unable to load flowers");
         }
 
-        flowers = await response.json();
+        let data = await response.json();
+        flowers = data.arrangements;
 
         if (document.getElementById("flowerSlides")) {
             displaySlides();
@@ -73,26 +74,26 @@ function displaySlides() {
     });
 }
 
-function createFlowerCard(flower) {
+function createFlowerCard(flowerName, flowerImage, flowerPrice) {
     let card = document.createElement("div");
     card.className = "flower-card";
 
     let image = document.createElement("img");
-    image.src = flower.image;
-    image.alt = flower.name;
+    image.src = flowerImage;
+    image.alt = flowerName;
 
     let name = document.createElement("h3");
-    name.textContent = flower.name;
+    name.textContent = flowerName;
 
     let price = document.createElement("p");
-    price.textContent = "$" + flower.price;
+    price.textContent = "$" + flowerPrice + " CAD";
 
     card.appendChild(image);
     card.appendChild(name);
     card.appendChild(price);
 
     return card;
-}
+} 
 
 function displayFlowers(results) {
     let container = document.getElementById("arrangements");
@@ -105,12 +106,18 @@ function displayFlowers(results) {
 
     for (let i = 0; i < results.length; i++) {
         let flower = results[i];
-        let card = createFlowerCard(flower);
+        let card = createFlowerCard(flower.name, flower.image, flower.fromPrice.amount);
+
+        let sizes = [];
+
+        for (let j = 0; j < flower.sizes.length; j++) {
+        sizes.push(flower.sizes[j].name);
+        }
 
         let details = document.createElement("p");
-        details.textContent = "Color: " + flower.color +
-            " | Occasion: " + flower.occasion +
-            " | Size: " + flower.size;
+        details.textContent = "Color: " + flower.colours +
+            " | Occasion: " + flower.occasions +
+            " | Size: " + sizes;
 
         let button = document.createElement("button");
         button.textContent = "Save Favorite";
