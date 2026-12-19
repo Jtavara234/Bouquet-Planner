@@ -142,12 +142,18 @@ function filterFlowers() {
 
     for (let i = 0; i < flowers.length; i++) {
         let flower = flowers[i];
+    
+        let sizes = [];
+
+        for (let j = 0; j < flower.sizes.length; j++) {
+            sizes.push(flower.sizes[j].name);
+        }
 
         if (
             flower.name.toLowerCase().includes(search) &&
-            String(flower.color).toLowerCase().includes(color) &&
-            String(flower.occasion).toLowerCase().includes(occasion) &&
-            String(flower.size).toLowerCase().includes(size)
+            String(flower.colours).toLowerCase().includes(color) &&
+            String(flower.occasions).toLowerCase().includes(occasion) &&
+            String(sizes).toLowerCase().includes(size)
         ) {
             results.push(flower);
         }
@@ -163,7 +169,12 @@ async function saveFavorite(flower) {
             headers: {
                 "Content-Type": "application/json"
             },
-            body: JSON.stringify(flower)
+            body: JSON.stringify({
+                arrangementId: flower.handle,
+                arrangementName: flower.name,
+                price: flower.fromPrice.amount,
+                imageUrl: flower.image
+            })
         });
 
         if (response.ok) {
@@ -194,39 +205,12 @@ async function loadFavorites() {
 
         for (let i = 0; i < favorites.length; i++) {
             let flower = favorites[i];
-            let card = createFlowerCard(flower);
-
-            let button = document.createElement("button");
-            button.textContent = "Remove";
-
-            button.onclick = function() {
-                removeFavorite(flower.id);
-            };
-
-            card.appendChild(button);
+            let card = createFlowerCard(flower.arrangement_name, flower.image_url, flower.price);
             container.appendChild(card);
         }
     } catch (error) {
         console.log(error);
         container.textContent = "Unable to load favorites.";
-    }
-}
-
-async function removeFavorite(id) {
-    try {
-        let response = await fetch(API_URL + "/favorites/" + id, {
-            method: "DELETE"
-        });
-
-        if (response.ok) {
-            Swal.fire("Removed!", "Removed from favorites.", "success");
-            loadFavorites();
-        } else {
-            Swal.fire("Error", "Unable to remove arrangement.", "error");
-        }
-    } catch (error) {
-        console.log(error);
-        Swal.fire("Error", "Unable to remove arrangement.", "error");
     }
 }
 
