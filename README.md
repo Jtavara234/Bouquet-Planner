@@ -90,7 +90,6 @@ npm start
 The server runs on port 3000
 
 Open url in web browser:
-http://localhost:3000/index.html
 
 Project includes a vercel.json file for deployment through vercel
 
